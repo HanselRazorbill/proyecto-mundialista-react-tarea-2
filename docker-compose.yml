@@ -1,0 +1,14 @@
+version: '3.8'
+
+services:
+  app:
+    build: .
+    container_name: app-prueba
+    ports:
+      - "8989:8989"
+    volumes:
+        - .:/app-prueba
+        - /app-prueba/node_modules
+    environment:
+      - NODE_ENV=development
+    command: npm run dev
